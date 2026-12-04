@@ -100,9 +100,9 @@ If you find DRSN helpful for your research, please consider citing:
 
 ---
 
-## Thanks for the Applications (感谢以下文献及作者)
+## Thanks for the Applications
 
-**According to incomplete statistics, deep residual shrinkage networks have been directly applied or improved by over 1000 literatures to many fields such as machinery, electricity, vision, medical, speech, text, radar, remote sensing.(根据不完全统计，深度残差收缩网络已经被超过1000篇文献直接应用或改进后应用于机械、电力、视觉、医疗、语音、文本、雷达、遥感等众多领域)**
+**According to incomplete statistics, Deep Residual Shrinkage Networks have been directly applied or extended in over 1,000 publications and patents across diverse domains including machinery, power systems, computer vision, healthcare, speech, NLP, radar, and remote sensing.**
 
 [1] Li Y, Chen H. Image recognition based on **deep residual shrinkage Network**[C]//2021 International Conference on Artificial Intelligence and Electromechanical Automation (AIEA). IEEE, 2021: 334-337.
 
