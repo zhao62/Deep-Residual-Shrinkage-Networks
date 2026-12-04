@@ -1,58 +1,104 @@
-# Deep-Residual-Shrinkage-Networks 深度残差收缩网络
+# Deep Residual Shrinkage Networks for Fault Diagnosis
 
-The deep residual shrinkage network is a variant of deep residual networks (ResNets), and aims to improve the feature learning ability from highly noise signals or complex backgrounds. Although the method is originally developed for vibration-based fault diagnosis, it can be applied to image recognition and speech recognition as well. The major innovation is the integration of soft thresholding as nonlinear transformation layers into ResNets. Moreover, the thresholds are automatically determined by a specially designed sub-network, so that no professional expertise on threshold determination is required.
+*Minghang Zhao\*, Shisheng Zhong, Xuyun Fu, Baoping Tang, and Michael Pecht*  
+*Harbin Institute of Technology, Chongqing University, and University of Maryland*
 
-![The basic idea of deep residual shrinkage networks](https://github.com/zhao62/Deep-Residual-Shrinkage-Networks/blob/master/Basic-idea-of-DRSN.png)
+[![DOI](https://img.shields.io/badge/DOI-10.1109%2FTII.2019.2943898-blue)](https://doi.org/10.1109/TII.2019.2943898)
+[![Free PDF](https://img.shields.io/badge/PDF-Author's_Manuscript-brightgreen)](https://zhao62.github.io/Deep-Residual-Shrinkage-Networks/Deep-Residual-Shrinkage-Networks-Fault-Diagnosis-Zhao-2020.pdf)
+[![Project Page](https://img.shields.io/badge/Website-Project_Page-informational)](https://zhao62.github.io/Deep-Residual-Shrinkage-Networks/)
+[![Journal](https://img.shields.io/badge/IEEE_TII-2020-orange)](https://doi.org/10.1109/TII.2019.2943898)
 
-The method is implemented using TensorFlow 1.0.1, TFLearn 0.3.2, and Keras 2.2.1, and applied for image classification. A small network with 3 residual shrinkage blocks is constructed in the code. More blocks and more training iterations can be used for a higher performance.
+---
 
-## Abstract (摘要)
-This paper develops new deep learning methods, namely, deep residual shrinkage networks, to improve the feature learning ability from highly noised vibration signals and achieve a high fault diagnosing accuracy. Soft thresholding is inserted as nonlinear transformation layers into the deep architectures to eliminate unimportant features. Moreover, considering that it is generally challenging to set proper values for the thresholds, the developed deep residual shrinkage networks integrate a few specialized neural networks as trainable modules to automatically determine the thresholds, so that professional expertise on signal processing is not required. The efficacy of the developed methods is validated through experiments with various types of noise.
+### 📄 Free Full-Text Access & Official Links
 
-## Original Paper (原始文献)
+* **Download Free PDF (Author's Manuscript):** **[Deep-Residual-Shrinkage-Networks-Fault-Diagnosis-Zhao-2020.pdf](https://zhao62.github.io/Deep-Residual-Shrinkage-Networks/Deep-Residual-Shrinkage-Networks-Fault-Diagnosis-Zhao-2020.pdf)**
+* **Publisher Version (Version of Record):** [IEEE Xplore](https://ieeexplore.ieee.org/document/8850096) (`DOI: 10.1109/TII.2019.2943898`)
+* **Author Profiles:** [Google Scholar](https://scholar.google.com/citations?user=k82TzLwAAAAJ&hl=zh-CN) | [HIT Faculty Homepage (赵明航)](http://homepage.hit.edu.cn/zhaominghang) | [Baidu Baike (深度残差收缩网络)](https://baike.baidu.com/item/深度残差收缩网络)
+* **Multilingual Blogs:** [English](https://zhao62.github.io/en/2025/12/23/DRSN/) · [中文](https://zhao62.github.io/zh/2025/12/23/DRSN/) · [日本語](https://zhao62.github.io/ja/2025/12/23/DRSN/) · [한국어](https://zhao62.github.io/ko/2025/12/23/DRSN/) · [Español](https://zhao62.github.io/es/2025/12/23/DRSN/) · [Français](https://zhao62.github.io/fr/2025/12/23/DRSN/)
 
-***Minghang Zhao, Shisheng Zhong, Xuyun Fu, Baoping Tang, Michael Pecht, Deep residual shrinkage networks for fault diagnosis, 
-IEEE Transactions on Industrial Informatics, 2020, 16(7): 4681-4690.***
+> *Copyright Notice: © 2019 IEEE. Personal use is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.*
 
-**BibTeX**
+---
+
+## 💻 Code Implementation & Resources
+
+The **Deep Residual Shrinkage Network (DRSN)** is a noise-robust variant of ResNet that embeds trainable soft thresholding and attention sub-networks into residual building units. Although originally developed for vibration-based fault diagnosis, DRSN is broadly applicable to **image recognition, speech/audio denoising, radar, medical imaging, and industrial time-series analytics**:
+
+* [`DRSN_TFLearn.py`](https://github.com/zhao62/Deep-Residual-Shrinkage-Networks/blob/master/DRSN_TFLearn.py): TensorFlow 1.0.1 / TFLearn 0.3.2 implementation of 2D DRSN *(recommended for usage)*.
+* [`DRSN_1D_TFLearn.rar`](https://github.com/zhao62/Deep-Residual-Shrinkage-Networks/blob/master/DRSN_1D_TFLearn.rar): 1D DRSN implementation for 1D vibration and time-series signals.
+* [`DRSN_Keras.py`](https://github.com/zhao62/Deep-Residual-Shrinkage-Networks/blob/master/DRSN_Keras.py): Keras 2.2.1 implementation *(note: there might be minor compatibility issues in this script; the TFLearn implementation is recommended)*.
+* [`Deep residual shrinkage networks.mp4`](https://github.com/zhao62/Deep-Residual-Shrinkage-Networks/blob/master/Deep%20residual%20shrinkage%20networks.mp4): Video explanation of the DRSN mechanism.
+
+<p align="center">
+  <img src="Basic-idea-of-DRSN.png" alt="Basic idea of deep residual shrinkage networks" width="80%">
+</p>
+<p align="center">
+  <em>Core mechanism of DRSN: adaptively learning soft-thresholding shrinkage levels for each input signal.</em>
+</p>
+
+---
+
+## 🔍 Abstract & Problem Overview
+
+Vibration signals collected from rotating machinery under harsh industrial environments often suffer from intense background noise and complex interference, degrading the discriminative feature learning of classical ResNets. **DRSN** inserts **soft thresholding**—a classic signal-denoising shrinkage operator—as trainable nonlinear transformation layers inside deep residual architectures, while embedded sub-networks automatically learn sample-specific thresholds without manual signal-processing expertise.
+
+<p align="center">
+  <img src="fig3.png" alt="Fig. 3. Soft thresholding and its derivative" width="70%">
+</p>
+<p align="center">
+  <em>Fig. 3. (a) Soft thresholding zeroing out near-zero noise features while preserving informative positive/negative cues, and (b) its derivative mitigating gradient vanishing.</em>
+</p>
+
+<p align="center">
+  <img src="fig4.png" alt="Fig. 4. Architecture of RSBU-CS, DRSN-CS, RSBU-CW, and DRSN-CW" width="85%">
+</p>
+<p align="center">
+  <em>Fig. 4. Residual shrinkage building units and network architectures: (a)–(b) Channel-Shared (RSBU-CS / DRSN-CS), and (c)–(d) Channel-Wise (RSBU-CW / DRSN-CW).</em>
+</p>
+
+---
+
+## 🔗 Recent Advances & Related Work in Our Group
+
+If you find DRSN helpful, please also check out our group's subsequent research in **control-aware diagnostics, battery SOH estimation, data augmentation, and adaptive activations** (all with freely accessible Author's Manuscripts):
+
+**1. Control-Aware & Explainable Machinery Diagnostics**
+* **CAAN (Ships and Offshore Structures, 2026):** *Control-aware affine network: a novel framework for reliable fault diagnosis of marine diesel engines in dynamic maneuvers* — [Project Page & Free PDF](https://zhao62.github.io/Control-Aware-Affine-Network/)
+* **CA-DANN (Transactions of the Institute of Measurement and Control, 2026):** *Fault diagnosis of marine diesel engine via control-aware domain adversarial network: A control-diagnosis collaboration perspective* — [Project Page & Free PDF](https://zhao62.github.io/Control-Aware-Domain-Adversarial-Network/)
+* **TSRF (Measurement, 2025):** *Thermodynamic Simulation-assisted Random Forest: Towards explainable fault diagnosis of combustion chamber components of marine diesel engines* — [Project Page & Free PDF](https://zhao62.github.io/Thermodynamic-Simulation-Assisted-Random-Forest/)
+
+**2. Lithium-Ion Battery SOH Estimation & BMS**
+* **SDTL (Journal of Power Sources, 2025):** *Deep transfer learning enabled online state-of-health estimation of lithium-ion batteries under small samples across different cathode materials, ambient temperature and charge-discharge protocols* — [Project Page & Free PDF](https://zhao62.github.io/SDTL-Battery-SOH/)
+* **BMSFormer (Energy, 2024):** *BMSFormer: An efficient deep learning model for online state-of-health estimation of lithium-ion batteries under high-frequency early SOC data with strong correlated single health indicator* — [Project Page & Free PDF](https://zhao62.github.io/BMSFormer/)
+
+**3. Signal Data Augmentation & Adaptive Activation Functions**
+* **RWE (IEEE TIM, 2022):** *Data Augmentation via Randomized Wavelet Expansion and Its Application in Few-Shot Fault Diagnosis of Aviation Hydraulic Pumps* — [Project Page & Free PDF](https://zhao62.github.io/Randomized-Wavelet-Expansion/)
+* **WPD (Advanced Engineering Informatics, 2022):** *Highly Imbalanced Fault Diagnosis of Mechanical Systems Based on Wavelet Packet Distortion and Convolutional Neural Networks* — [Project Page & Free PDF](https://zhao62.github.io/Wavelet-Packet-Distortion/)
+* **EMR (Computers in Industry, 2022):** *Empirical Mode Reconstruction: Preserving Intrinsic Components in Data Augmentation for Intelligent Fault Diagnosis of Civil Aviation Hydraulic Pumps* — [Project Page & Free PDF](https://zhao62.github.io/Empirical-Mode-Reconstruction/)
+* **ResNet-APReLU (IEEE TIE, 2021):** *Deep Residual Networks With Adaptively Parametric Rectifier Linear Units for Fault Diagnosis* — [Project Page & Free PDF](https://zhao62.github.io/Adaptively-Parametric-ReLU/)
+
+---
+
+## 📝 Citation
+
+If you find DRSN helpful for your research, please consider citing:
+
 ```bibtex
-@article{Zhao2020,
-  author    = {Minghang Zhao and Shisheng Zhong and Xuyun Fu and Baoping Tang and Michael Pecht},
-  title     = {Deep Residual Shrinkage Networks for Fault Diagnosis},
-  journal   = {IEEE Transactions on Industrial Informatics},
-  year      = {2020},
-  volume    = {16},
-  number    = {7},
-  pages     = {4681-4690},
-  doi       = {10.1109/TII.2019.2942898}
+@article{zhao2020drsn,
+  title={Deep Residual Shrinkage Networks for Fault Diagnosis},
+  author={Zhao, Minghang and Zhong, Shisheng and Fu, Xuyun and Tang, Baoping and Pecht, Michael},
+  journal={IEEE Transactions on Industrial Informatics},
+  volume={16},
+  number={7},
+  pages={4681--4690},
+  year={2020},
+  publisher={IEEE},
+  doi={10.1109/TII.2019.2943898}
 }
 ```
 
-* **The paper has been cited over 1400 times on Google Scholar. (本论文的谷歌学术引用量已经超过1400次)**
-
-* **论文网址**：https://ieeexplore.ieee.org/document/8850096
-
-* **作者主页**(**赵明航**-**哈工大教师主页**)：http://homepage.hit.edu.cn/zhaominghang
-
-* **百度百科**：https://baike.baidu.com/item/深度残差收缩网络
-
-* **作者谷歌学术主页**：https://scholar.google.com/citations?user=k82TzLwAAAAJ&hl=zh-CN
-
-* **中文博客**：https://zhao62.github.io/zh/2025/12/23/DRSN/
-
-* **English Blog**：https://zhao62.github.io/en/2025/12/23/DRSN/
-
-* **Blog español**：https://zhao62.github.io/es/2025/12/23/DRSN/
-
-* **Blog français**：https://zhao62.github.io/fr/2025/12/23/DRSN/
-
-* **블로그**：https://zhao62.github.io/ko/2025/12/23/DRSN/
-
-* **ブログ**：https://zhao62.github.io/ja/2025/12/23/DRSN/
-
-## Additional Notes (备注)
-
-There might be some problems in the Keras code. The TFLearn code is recommended for usage.
+---
 
 ## Thanks for the Applications (感谢以下文献及作者)
 
