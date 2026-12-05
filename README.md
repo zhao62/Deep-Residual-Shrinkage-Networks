@@ -75,6 +75,7 @@ If you find DRSN helpful, please also check out our group's subsequent research 
 
 **3. Signal Data Augmentation, Imputation & Adaptive Activation Functions**
 * **CUR-Estimator (Neurocomputing, 2025):** *CUR-Estimator: Towards reliable missing data imputation for aero-engine degradation process* — [Project Page & Free PDF](https://zhao62.github.io/CUR-Estimator/)
+* **Feature-level SMOTE (Expert Systems with Applications, 2024):** *Feature-level SMOTE: Augmenting Fault Samples in Learnable Feature Space for Imbalanced Fault Diagnosis of Gas Turbines* — [Project Page & Free PDF](https://zhao62.github.io/Feature-Level-SMOTE/)
 * **RWE (IEEE TIM, 2022):** *Data Augmentation via Randomized Wavelet Expansion and Its Application in Few-Shot Fault Diagnosis of Aviation Hydraulic Pumps* — [Project Page & Free PDF](https://zhao62.github.io/Randomized-Wavelet-Expansion/)
 * **WPD (Advanced Engineering Informatics, 2022):** *Highly Imbalanced Fault Diagnosis of Mechanical Systems Based on Wavelet Packet Distortion and Convolutional Neural Networks* — [Project Page & Free PDF](https://zhao62.github.io/Wavelet-Packet-Distortion/)
 * **EMR (Computers in Industry, 2022):** *Empirical Mode Reconstruction: Preserving Intrinsic Components in Data Augmentation for Intelligent Fault Diagnosis of Civil Aviation Hydraulic Pumps* — [Project Page & Free PDF](https://zhao62.github.io/Empirical-Mode-Reconstruction/)
