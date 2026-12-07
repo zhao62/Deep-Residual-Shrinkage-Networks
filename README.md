@@ -104,6 +104,12 @@ If you find DRSN helpful for your research, please consider citing:
 
 ---
 
+## 📬 Contact
+
+For academic inquiries or full-text PDF requests for personal, non-commercial academic use, please feel free to contact the corresponding author: Minghang Zhao (`zhaomh@hit.edu.cn`). I am always happy to share a personal copy.
+
+---
+
 ## Thanks for the Applications
 
 **According to incomplete statistics, Deep Residual Shrinkage Networks have been directly applied or extended in over 1,000 publications and patents across diverse domains including machinery, power systems, computer vision, healthcare, speech, NLP, radar, and remote sensing.**
