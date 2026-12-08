@@ -7,6 +7,7 @@
 [![Free PDF](https://img.shields.io/badge/PDF-Author's_Manuscript-brightgreen)](https://zhao62.github.io/Deep-Residual-Shrinkage-Networks/Deep-Residual-Shrinkage-Networks-Fault-Diagnosis-Zhao-2020.pdf)
 [![Project Page](https://img.shields.io/badge/Website-Project_Page-informational)](https://zhao62.github.io/Deep-Residual-Shrinkage-Networks/)
 [![Journal](https://img.shields.io/badge/IEEE_TII-2020-orange)](https://doi.org/10.1109/TII.2019.2943898)
+[![Google Scholar](https://img.shields.io/badge/Google_Scholar-Profile-4285F4)](https://scholar.google.com/citations?user=k82TzLwAAAAJ&hl=en)
 
 ---
 
